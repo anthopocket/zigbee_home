@@ -62,7 +62,7 @@ namespace
                 appui(pw->pin); // 1er appui : reveille l'ecran seulement
                 k_msleep(PAUSE_MS);
             }
-            appui(pw->pin);     // appui utile : +/- 0,5 degre
+            appui(pw->pin);     // appui utile : +/- 1 degre
             atomic_dec(&pw->pending);
             k_msleep(PAUSE_MS);
             LOG_INF("Appui fait sur l'endpoint %d", pw->endpoint);

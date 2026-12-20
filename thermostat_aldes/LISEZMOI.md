@@ -1,6 +1,6 @@
 # Thermostat Aldes 35700023 en Zigbee (XIAO nRF52840 + 2 PC817)
 
-Chaque commande **ON** envoyee depuis Jeedom = **un cran** (0,5 degre).
+Chaque commande **ON** envoyee depuis Jeedom = **un cran** (1 degre).
 Le module reveille l'ecran tout seul si besoin, fait l'appui, puis repasse a OFF.
 Plus besoin de sequence avec pauses dans les scenarios.
 
@@ -30,6 +30,6 @@ Glisser le fichier .uf2 dedans.
 
 ## 4. Jeedom (JeeZigbee)
 Inclusion, puis 2 commandes : etat endpoint 1 (Bouton +) et endpoint 2 (Bouton -).
-- Monter de 1 degre : envoyer ON deux fois sur Bouton +.
+- Monter de 1 degre : envoyer ON une fois sur Bouton +.
 - Le module garde les appuis en file : on peut envoyer plusieurs ON de suite.
 - Delai : jusqu'a 2 s avant l'appui (le module se reveille toutes les 2 s).
