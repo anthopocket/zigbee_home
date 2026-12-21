@@ -18,7 +18,9 @@ sensors:
     pin:
       port: 0
       pin: 3
+      inverted: true     # actif a l'etat haut : 0 V au repos, 3,3 V pendant l'appui
   - type: on_off         # Bouton -  -> broche D2 (P0.28)
     pin:
       port: 0
       pin: 28
+      inverted: true     # actif a l'etat haut : 0 V au repos, 3,3 V pendant l'appui
