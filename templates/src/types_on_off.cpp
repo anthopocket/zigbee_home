@@ -62,6 +62,7 @@ namespace
     void set_poll(zb_uint8_t)
     {
         zb_zdo_pim_set_long_poll_interval(POLL_MS);
+        LOG_INF("Reveil radio regle : toutes les %d ms", POLL_MS);
     }
 
     void poll_work_handler(struct k_work *work)
