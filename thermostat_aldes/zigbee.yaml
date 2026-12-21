@@ -1,5 +1,5 @@
 # Module Zigbee pour thermostat Aldes 35700023 (Seeed XIAO nRF52840)
-# Endpoint 1 = Bouton + (D1)   |   Endpoint 2 = Bouton - (D2)
+# Endpoint 2 = Bouton + (D1)   |   Endpoint 3 = Bouton - (D2)   (endpoint 1 = infos du module)
 
 general:
   board: xiao_ble        # bootloader UF2 Adafruit choisi automatiquement
@@ -9,9 +9,9 @@ general:
     sdk_version: v2.9.2
 
 board:
-  is_router: true        # TEST : routeur (ecoute en permanence) - USB uniquement, pas sur pile !
+  is_router: false       # sur pile : le module se reveille toutes les 2 s pour relever ses commandes
   debug:
-    enabled: true        # TEST : messages de diagnostic sur l'USB (remettre false pour la pile)
+    enabled: true        # TEST : messages sur l'USB - mettre false pour la version finale (economie pile)
     console: usb
     leds:
       enabled: false

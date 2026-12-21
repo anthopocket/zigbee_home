@@ -150,9 +150,9 @@ namespace zbhome
                 return;
             }
 
-            atomic_inc(&m_work.pending);
-            int r = k_work_submit_to_queue(&pulse_q, &m_work.work);
-            LOG_INF("Appui mis en file : %d", r);
+            atomic_val_t avant = atomic_inc(&m_work.pending);
+            k_work_submit_to_queue(&pulse_q, &m_work.work);
+            LOG_INF("Appui(s) en attente : %d", (int)avant + 1);
         }
     }
 }
