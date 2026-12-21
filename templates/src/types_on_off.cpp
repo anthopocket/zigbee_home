@@ -120,7 +120,7 @@ namespace zbhome
                     if (gpio_pin_get_raw(gpio0, 29) == 0)
                     {
                         LOG_WRN("D3 au GND : effacement de l'inclusion Zigbee");
-                        zigbee_erase_persistent_storage(ZB_TRUE);
+                        zb_set_nvram_erase_at_start(ZB_TRUE);
                     }
                     gpio_pin_configure(gpio0, 29, GPIO_DISCONNECTED);
                 }
