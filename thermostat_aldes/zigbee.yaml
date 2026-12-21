@@ -9,7 +9,7 @@ general:
     sdk_version: v2.9.2
 
 board:
-  is_router: false       # sur pile : end device endormi
+  is_router: true        # TEST : routeur (ecoute en permanence) - USB uniquement, pas sur pile !
   debug:
     enabled: false       # pas de LED, pas de logs : economie de pile
 

@@ -98,8 +98,10 @@ namespace zbhome
             {
                 k_work_queue_start(&pulse_q, pulse_stack, K_THREAD_STACK_SIZEOF(pulse_stack),
                                    K_PRIO_PREEMPT(10), NULL);
+#if CONFIG_ZIGBEE_ROLE_END_DEVICE
                 k_work_init_delayable(&poll_work, poll_work_handler);
                 k_work_schedule(&poll_work, K_SECONDS(10));
+#endif
                 pulse_q_started = true;
             }
 
