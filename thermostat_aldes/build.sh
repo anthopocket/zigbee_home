@@ -45,15 +45,24 @@ fi
 echo ">> Compilation"
 cd "$REPO"
 go build -o zigbee_home ./cmd/zigbee_home/
+CONFIG=./thermostat_aldes/zigbee.yaml
+NOM=thermostat_aldes
+if [ "$1" = "routeur" ]; then
+  # Variante routeur (USB) : sert a faire l'inclusion
+  sed 's/^  is_router: false.*/  is_router: true/' ./thermostat_aldes/zigbee.yaml > ./thermostat_aldes/zigbee_routeur.yaml
+  CONFIG=./thermostat_aldes/zigbee_routeur.yaml
+  NOM=thermostat_aldes_routeur
+  echo ">> Variante ROUTEUR"
+fi
 export NO_SETUP_ENV=1 ZEPHYR_BASE="$SDK/zephyr"
 "$OUTILS/nrfutil" toolchain-manager launch --ncs-version ${TOOLCHAIN_VERSION} -- \
-  bash -c "./zigbee_home firmware --workdir ./thermostat_aldes build --config ./thermostat_aldes/zigbee.yaml"
+  bash -c "./zigbee_home firmware --workdir ./thermostat_aldes build --config $CONFIG"
 
 UF2=$(find ./thermostat_aldes -name zephyr.uf2 | head -n 1)
-cp "$UF2" ./thermostat_aldes.uf2
+cp "$UF2" ./$NOM.uf2
 echo
-echo ">> OK : $(pwd)/thermostat_aldes.uf2"
+echo ">> OK : $(pwd)/$NOM.uf2"
 if [ -d /mnt/c/Users ]; then
-  cp ./thermostat_aldes.uf2 /mnt/c/Users/Public/thermostat_aldes.uf2
-  echo ">> Copie aussi dans C:\\Users\\Public\\thermostat_aldes.uf2"
+  cp ./$NOM.uf2 /mnt/c/Users/Public/$NOM.uf2
+  echo ">> Copie aussi dans C:\\Users\\Public\\$NOM.uf2"
 fi
