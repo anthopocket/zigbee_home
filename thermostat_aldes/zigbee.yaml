@@ -11,7 +11,7 @@ general:
 board:
   is_router: false       # sur pile : le module se reveille toutes les 2 s pour relever ses commandes
   debug:
-    enabled: true        # TEST : messages sur l'USB - mettre false pour la version finale (economie pile)
+    enabled: false       # pas de messages USB (incompatibles avec la veille du mode pile)
     console: usb
     leds:
       enabled: false
