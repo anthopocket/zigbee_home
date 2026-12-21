@@ -9,9 +9,9 @@ general:
     sdk_version: v2.9.2
 
 board:
-  is_router: true        # TEST : routeur (USB uniquement)
+  is_router: false       # sur pile : le module se reveille toutes les 2 s pour relever ses commandes
   debug:
-    enabled: true        # TEST : messages USB
+    enabled: false       # pas de messages USB (incompatibles avec la veille du mode pile)
     console: usb
     leds:
       enabled: false

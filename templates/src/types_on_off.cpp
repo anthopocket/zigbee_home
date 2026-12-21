@@ -61,6 +61,10 @@ namespace
 
     void set_poll(zb_uint8_t)
     {
+        if (!ZB_JOINED())
+        {
+            return; // pas encore sur le reseau : on ne touche pas au reveil radio
+        }
         zb_zdo_pim_set_long_poll_interval(POLL_MS);
         LOG_INF("Reveil radio regle : toutes les %d ms", POLL_MS);
     }
@@ -132,7 +136,7 @@ namespace zbhome
                                    K_PRIO_PREEMPT(10), NULL);
 #if CONFIG_ZIGBEE_ROLE_END_DEVICE
                 k_work_init_delayable(&poll_work, poll_work_handler);
-                k_work_schedule(&poll_work, K_SECONDS(10));
+                k_work_schedule(&poll_work, K_SECONDS(30));
 #endif
                 pulse_q_started = true;
             }
