@@ -1,5 +1,11 @@
 esphome:
   name: thermostat-aldes
+  includes:
+    - economie.h
+  on_boot:
+    priority: 800
+    then:
+      - lambda: 'economie_energie();'
 
 nrf52:
   board: xiao_ble
@@ -57,3 +63,10 @@ script:
       - delay: 400ms
       - lambda: 'id(sortie_plus).turn_off(); id(sortie_moins).turn_off(); id(dernier_appui) = millis();'
       - delay: 600ms
+
+sensor:
+  - platform: adc          # tension de la pile, envoyee toutes les 6 h = signe de vie
+    pin: VDD
+    name: pile
+    update_interval: 6h
+    accuracy_decimals: 2
