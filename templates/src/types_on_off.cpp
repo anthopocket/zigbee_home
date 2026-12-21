@@ -43,6 +43,21 @@ namespace
         last_press_ms = k_uptime_get();
     }
 
+    // Reveil toutes les POLL_MS : a appliquer une fois Zigbee demarre
+    // (un appel avant le demarrage est ignore). Reapplique toutes les minutes.
+    struct k_work_delayable poll_work;
+
+    void set_poll(zb_uint8_t)
+    {
+        zb_zdo_pim_set_long_poll_interval(POLL_MS);
+    }
+
+    void poll_work_handler(struct k_work *work)
+    {
+        zigbee_schedule_callback(set_poll, 0);
+        k_work_schedule(&poll_work, K_SECONDS(60));
+    }
+
     // Remet l'etat a OFF (execute dans le contexte de la pile Zigbee)
     void reset_attr(zb_uint8_t endpoint)
     {
@@ -83,7 +98,8 @@ namespace zbhome
             {
                 k_work_queue_start(&pulse_q, pulse_stack, K_THREAD_STACK_SIZEOF(pulse_stack),
                                    K_PRIO_PREEMPT(10), NULL);
-                zb_zdo_pim_set_long_poll_interval(POLL_MS);
+                k_work_init_delayable(&poll_work, poll_work_handler);
+                k_work_schedule(&poll_work, K_SECONDS(10));
                 pulse_q_started = true;
             }
 
