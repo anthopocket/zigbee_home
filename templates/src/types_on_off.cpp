@@ -110,6 +110,20 @@ namespace zbhome
         {
             if (!pulse_q_started)
             {
+                // Remise a zero du reseau : broche D3 (P0.29) reliee au GND au demarrage
+                // -> le module oublie son ancienne inclusion et cherche un reseau ouvert.
+                const struct device *gpio0 = DEVICE_DT_GET(DT_NODELABEL(gpio0));
+                if (device_is_ready(gpio0) &&
+                    gpio_pin_configure(gpio0, 29, GPIO_INPUT | GPIO_PULL_UP) == 0)
+                {
+                    k_msleep(10);
+                    if (gpio_pin_get_raw(gpio0, 29) == 0)
+                    {
+                        LOG_WRN("D3 au GND : effacement de l'inclusion Zigbee");
+                        zigbee_erase_persistent_storage(ZB_TRUE);
+                    }
+                    gpio_pin_configure(gpio0, 29, GPIO_DISCONNECTED);
+                }
 #if DT_NODE_EXISTS(DT_ALIAS(led0))
                 led_ok = gpio_is_ready_dt(&led_appui) &&
                          gpio_pin_configure_dt(&led_appui, GPIO_OUTPUT_INACTIVE) == 0;
