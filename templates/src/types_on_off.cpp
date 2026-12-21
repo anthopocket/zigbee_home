@@ -22,8 +22,8 @@ LOG_MODULE_REGISTER(on_off, LOG_LEVEL_INF);
 // ---------------------------------------------------------------
 // Reglages a verifier sur le thermostat
 // ---------------------------------------------------------------
-#define APPUI_MS 150          // duree d'un appui
-#define PAUSE_MS 400          // pause entre deux appuis
+#define APPUI_MS 400          // duree d'un appui
+#define PAUSE_MS 600          // pause entre deux appuis
 #define ECRAN_ALLUME_MS 5000  // l'ecran reste allume combien de temps apres un appui ?
 #define POLL_MS 2000          // le module releve ses messages toutes les 2 s
 #define REVEIL_AUTO 1         // 1 = reveil automatique de l'ecran ; 0 = 1 ON = 1 appui (reveil gere par le scenario)
@@ -35,11 +35,23 @@ namespace
     bool pulse_q_started = false;
     int64_t last_press_ms = -100000; // commun aux 2 boutons (meme ecran)
 
+#if DT_NODE_EXISTS(DT_ALIAS(led0))
+    // LED du XIAO : s'allume pendant chaque appui (controle visuel)
+    const struct gpio_dt_spec led_appui = GPIO_DT_SPEC_GET(DT_ALIAS(led0), gpios);
+    bool led_ok = false;
+#endif
+
     void appui(const struct gpio_dt_spec *pin)
     {
+#if DT_NODE_EXISTS(DT_ALIAS(led0))
+        if (led_ok) gpio_pin_set_dt(&led_appui, 1);
+#endif
         gpio_pin_set_dt(pin, 1);
         k_msleep(APPUI_MS);
         gpio_pin_set_dt(pin, 0);
+#if DT_NODE_EXISTS(DT_ALIAS(led0))
+        if (led_ok) gpio_pin_set_dt(&led_appui, 0);
+#endif
         last_press_ms = k_uptime_get();
     }
 
@@ -96,6 +108,10 @@ namespace zbhome
         {
             if (!pulse_q_started)
             {
+#if DT_NODE_EXISTS(DT_ALIAS(led0))
+                led_ok = gpio_is_ready_dt(&led_appui) &&
+                         gpio_pin_configure_dt(&led_appui, GPIO_OUTPUT_INACTIVE) == 0;
+#endif
                 k_work_queue_start(&pulse_q, pulse_stack, K_THREAD_STACK_SIZEOF(pulse_stack),
                                    K_PRIO_PREEMPT(10), NULL);
 #if CONFIG_ZIGBEE_ROLE_END_DEVICE
