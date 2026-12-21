@@ -1,0 +1,59 @@
+esphome:
+  name: thermostat-aldes
+
+nrf52:
+  board: xiao_ble
+
+zigbee:
+  sleepy: true
+  power_source: BATTERY
+  wipe_on_boot: once
+
+output:
+  - platform: gpio
+    id: sortie_plus
+    pin: P0.03
+  - platform: gpio
+    id: sortie_moins
+    pin: P0.28
+
+switch:
+  - platform: template
+    name: plus
+    id: plus
+    optimistic: true
+    turn_on_action:
+      - script.execute: {id: appuyer, plus: true}
+      - switch.template.publish: {id: plus, state: false}
+  - platform: template
+    name: moins
+    id: moins
+    optimistic: true
+    turn_on_action:
+      - script.execute: {id: appuyer, plus: false}
+      - switch.template.publish: {id: moins, state: false}
+
+globals:
+  - id: dernier_appui
+    type: uint32_t
+    initial_value: '0'
+
+script:
+  - id: appuyer
+    mode: queued
+    max_runs: 20
+    parameters:
+      plus: bool
+    then:
+      - if:
+          condition:
+            lambda: 'return millis() - id(dernier_appui) > 5000;'
+          then:
+            - lambda: 'if (plus) id(sortie_plus).turn_on(); else id(sortie_moins).turn_on();'
+            - delay: 400ms
+            - lambda: 'id(sortie_plus).turn_off(); id(sortie_moins).turn_off();'
+            - delay: 600ms
+      - lambda: 'if (plus) id(sortie_plus).turn_on(); else id(sortie_moins).turn_on();'
+      - delay: 400ms
+      - lambda: 'id(sortie_plus).turn_off(); id(sortie_moins).turn_off(); id(dernier_appui) = millis();'
+      - delay: 600ms
