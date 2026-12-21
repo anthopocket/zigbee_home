@@ -13,7 +13,10 @@ nrf52:
 zigbee:
   sleepy: true
   power_source: BATTERY
-  wipe_on_boot: once
+  wipe_on_boot: false
+  on_join:
+    - delay: 10s
+    - component.update: pile
 
 output:
   - platform: gpio
@@ -68,5 +71,6 @@ sensor:
   - platform: adc          # tension de la pile, envoyee toutes les 6 h = signe de vie
     pin: VDD
     name: pile
+    id: pile
     update_interval: 6h
     accuracy_decimals: 2
