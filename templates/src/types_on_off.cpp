@@ -26,7 +26,7 @@ LOG_MODULE_REGISTER(on_off, LOG_LEVEL_INF);
 #define PAUSE_MS 400          // pause entre deux appuis
 #define ECRAN_ALLUME_MS 5000  // l'ecran reste allume combien de temps apres un appui ?
 #define POLL_MS 2000          // le module releve ses messages toutes les 2 s
-#define REVEIL_AUTO 0         // 0 = 1 ON = 1 appui (reveil gere par le scenario) ; 1 = reveil automatique
+#define REVEIL_AUTO 1         // 1 = reveil automatique de l'ecran ; 0 = 1 ON = 1 appui (reveil gere par le scenario)
 
 namespace
 {

@@ -1,8 +1,8 @@
 # Thermostat Aldes 35700023 en Zigbee (XIAO nRF52840 + 2 PC817)
 
 Chaque commande **ON** envoyee depuis Jeedom = **un cran** (1 degre).
-1 ON = 1 appui (REVEIL_AUTO 0) : le scenario envoie d'abord un ON pour reveiller l'ecran.
-Mettre REVEIL_AUTO a 1 dans types_on_off.cpp pour que le module reveille l'ecran tout seul.
+Le module reveille l'ecran tout seul si besoin (REVEIL_AUTO 1), fait l'appui, puis repasse a OFF.
+Mettre REVEIL_AUTO a 0 dans types_on_off.cpp pour gerer le reveil dans un scenario.
 
 ## 1. Avant tout (sans Zigbee)
 - Mesurer les 2 fils de chaque bouton au multimetre : un fil a ~3 V, l'autre a 0 V au repos.
