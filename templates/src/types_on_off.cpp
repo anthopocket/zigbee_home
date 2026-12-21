@@ -1,6 +1,8 @@
 #include <zephyr/kernel.h>
 #include <zephyr/drivers/gpio.h>
 #include <zephyr/logging/log.h>
+#include <zephyr/settings/settings.h>
+#include <string.h>
 
 #ifdef __cplusplus
 extern "C"
@@ -57,6 +59,18 @@ namespace
 
     // Reveil toutes les POLL_MS : a appliquer une fois Zigbee demarre
     // (un appel avant le demarrage est ignore). Reapplique toutes les minutes.
+    // Version compilee : sert a effacer l'inclusion Zigbee apres chaque nouveau flash
+    char build_memo[32];
+    int build_load_cb(const char *key, size_t len, settings_read_cb read_cb, void *cb_arg, void *param)
+    {
+        ssize_t n = read_cb(cb_arg, build_memo, MIN(len, sizeof(build_memo) - 1));
+        if (n >= 0)
+        {
+            build_memo[n] = 0;
+        }
+        return 0;
+    }
+
     struct k_work_delayable poll_work;
 
     void set_poll(zb_uint8_t)
@@ -121,9 +135,22 @@ namespace zbhome
                     gpio_pin_configure(gpio0, 29, GPIO_INPUT | GPIO_PULL_UP) == 0)
                 {
                     k_msleep(10);
-                    if (gpio_pin_get_raw(gpio0, 29) == 0)
+                    bool effacer = (gpio_pin_get_raw(gpio0, 29) == 0);
+
+                    // Nouveau firmware flashe -> on repart d'une inclusion propre
+                    const char *build = __DATE__ " " __TIME__;
+                    build_memo[0] = 0;
+                    settings_subsys_init();
+                    settings_load_subtree_direct("aldes/build", build_load_cb, NULL);
+                    if (strcmp(build_memo, build) != 0)
                     {
-                        LOG_WRN("D3 au GND : effacement de l'inclusion Zigbee");
+                        settings_save_one("aldes/build", build, strlen(build));
+                        effacer = true;
+                    }
+
+                    if (effacer)
+                    {
+                        LOG_WRN("Nouveau firmware ou D3 au GND : effacement de l'inclusion Zigbee");
                         zb_set_nvram_erase_at_start(ZB_TRUE);
                     }
                     gpio_pin_configure(gpio0, 29, GPIO_DISCONNECTED);
