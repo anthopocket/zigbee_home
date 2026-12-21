@@ -127,6 +127,8 @@ func NewDefaultAppConfig(opts DefaultAppConfigOptions) (*AppConfig, error) {
 		CONFIG_NET_IPV6,
 		CONFIG_NET_IP_ADDR_CHECK,
 		CONFIG_NET_UDP,
+		CONFIG_NET_PKT_RX_COUNT,
+		CONFIG_NET_BUF_RX_COUNT,
 		CONFIG_USB_DEVICE_STACK,
 
 		CONFIG_ZMS,

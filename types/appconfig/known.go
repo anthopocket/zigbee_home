@@ -55,6 +55,9 @@ var (
 	CONFIG_NET_IPV6          = NewValue("CONFIG_NET_IPV6").Default(No)
 	CONFIG_NET_IP_ADDR_CHECK = NewValue("CONFIG_NET_IP_ADDR_CHECK").Default(No)
 	CONFIG_NET_UDP           = NewValue("CONFIG_NET_UDP").Default(No)
+	// Plus de tampons de reception radio (evite "No free packet available")
+	CONFIG_NET_PKT_RX_COUNT = NewValue("CONFIG_NET_PKT_RX_COUNT").Default("16")
+	CONFIG_NET_BUF_RX_COUNT = NewValue("CONFIG_NET_BUF_RX_COUNT").Default("32")
 
 	// For BLE OTA support.
 	CONFIG_BT                           = NewValue("CONFIG_BT").Default(Yes)
