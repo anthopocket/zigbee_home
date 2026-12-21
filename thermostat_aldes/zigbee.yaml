@@ -11,7 +11,10 @@ general:
 board:
   is_router: true        # TEST : routeur (ecoute en permanence) - USB uniquement, pas sur pile !
   debug:
-    enabled: false       # pas de LED, pas de logs : economie de pile
+    enabled: true        # TEST : messages de diagnostic sur l'USB (remettre false pour la pile)
+    console: usb
+    leds:
+      enabled: false
 
 sensors:
   - type: on_off         # Bouton +  -> broche D1 (P0.03)

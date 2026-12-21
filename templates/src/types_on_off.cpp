@@ -83,6 +83,7 @@ namespace
     {
         auto *pw = CONTAINER_OF(work, zbhome::components::PulseWork, work);
 
+        LOG_INF("Debut des appuis (endpoint %d)", pw->endpoint);
         while (atomic_get(&pw->pending) > 0)
         {
             if (REVEIL_AUTO && k_uptime_get() - last_press_ms > ECRAN_ALLUME_MS)
@@ -93,7 +94,7 @@ namespace
             appui(pw->pin);     // appui utile : +/- 1 degre
             atomic_dec(&pw->pending);
             k_msleep(PAUSE_MS);
-            LOG_INF("Appui fait sur l'endpoint %d", pw->endpoint);
+            LOG_INF("Appui fait (endpoint %d)", pw->endpoint);
         }
 
         zigbee_schedule_callback(reset_attr, pw->endpoint);
@@ -133,6 +134,10 @@ namespace zbhome
 
         void OnOff::zclSetAttrValue(zb_zcl_set_attr_value_param_t *setAttrValueParam)
         {
+            LOG_INF("Commande recue : endpoint %d, cluster %d, attribut %d, valeur %d",
+                    getEndpoint(), setAttrValueParam->cluster_id, setAttrValueParam->attr_id,
+                    setAttrValueParam->values.data8);
+
             if (setAttrValueParam->cluster_id != ZB_ZCL_CLUSTER_ID_ON_OFF ||
                 setAttrValueParam->attr_id != ZB_ZCL_ATTR_ON_OFF_ON_OFF_ID)
             {
@@ -146,7 +151,8 @@ namespace zbhome
             }
 
             atomic_inc(&m_work.pending);
-            k_work_submit_to_queue(&pulse_q, &m_work.work);
+            int r = k_work_submit_to_queue(&pulse_q, &m_work.work);
+            LOG_INF("Appui mis en file : %d", r);
         }
     }
 }
