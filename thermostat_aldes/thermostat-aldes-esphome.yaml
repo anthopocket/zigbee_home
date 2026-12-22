@@ -56,7 +56,7 @@ script:
     then:
       - if:
           condition:
-            lambda: 'return millis() - id(dernier_appui) > 5000;'
+            lambda: 'return millis() - id(dernier_appui) > 190000;'
           then:
             - lambda: 'if (plus) id(sortie_plus).turn_on(); else id(sortie_moins).turn_on();'
             - delay: 400ms
