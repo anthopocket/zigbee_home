@@ -1,0 +1,7 @@
+Comment,Designator,Footprint,LCSC Part #
+100uF 6.3V X5R,C1,C_1206_3216Metric,C380356
+M7 (1N4007 SMD),D1,D_SMA,C95872
+Barrette femelle 1x7 2.54mm H8.5,"J1,J2",PinSocket_1x07_P2.54mm_Vertical,C2935978
+Bornier a vis KF350-3.5-2P,"J3,J4,J5",TerminalBlock_3.5mm_2P,C474892
+470R 1% 0805,"R1,R2",R_0805_2012Metric,C17710
+EL357N(C)(TA)-G optocoupleur,"U1,U2",SOP-4_2.54mm,C29981
